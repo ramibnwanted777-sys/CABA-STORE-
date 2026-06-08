@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caba Store | أجهزة كابا مستوردة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1a1a2e',
+                        'secondary': '#16213e',
+                        'accent': '#e94560',
+                        'gold': '#f9a826',
+                        'dzgreen': '#006233',
+                        'dzred': '#d21034',
+                        'caba': '#c9a227',
+                        'caba-dark': '#8b6914',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Cairo', sans-serif; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        .product-card:hover .product-overlay { opacity: 1; }
+        .product-card:hover .product-img { transform: scale(1.05); }
+        .cart-slide { transform: translateX(100%); transition: transform 0.3s ease; }
+        .cart-slide.active { transform: translateX(0); }
+        .hero-pattern { background-image: linear-gradient(135deg, rgba(26,26,46,0.95) 0%, rgba(22,33,62,0.9) 100%), url('https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1600'); background-size: cover; background-position: center; }
+        .category-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .btn-primary { background: linear-gradient(135deg, #e94560 0%, #c73e54 100%); }
+        .btn-primary:hover { background: linear-gradient(135deg, #c73e54 0%, #e94560 100%); transform: translateY(-2px); }
+        .btn-caba { background: linear-gradient(135deg, #c9a227 0%, #8b6914 100%); }
+        .btn-caba:hover { background: linear-gradient(135deg, #8b6914 0%, #c9a227 100%); transform: translateY(-2px); }
+        .notification { animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .spec-badge { background: rgba(201,162,39,0.15); color: #8b6914; border: 1px solid rgba(201,162,39,0.3); }
+        .laptop-card { border: 2px solid transparent; transition: all 0.3s ease; }
+        .laptop-card:hover { border-color: #c9a227; }
+        .condition-badge { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); }
+        .condition-good { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
+        .caba-badge { background: linear-gradient(135deg, #c9a227 0%, #8b6914 100%); }
+        .facebook-btn { background: linear-gradient(135deg, #1877f2 0%, #166fe5 100%); }
+        .facebook-btn:hover { background: linear-gradient(135deg, #166fe5 0%, #1877f2 100%); }
+        .state-tag { background: rgba(0,98,51,0.1); color: #006233; border: 1px solid rgba(0,98,51,0.2); }
+        .import-badge { position: relative; overflow: hidden; }
+        .import-badge::after { content: '✈️'; position: absolute; top: -2px; right: -2px; font-size: 10px; }
+    </style>
+</head>
+<body class="bg-gray-50 font-cairo">
+    <!-- Top Bar - Algeria Info -->
+    <div class="bg-dzgreen text-white text-center py-2 text-sm">
+        <div class="container mx-auto px-4 flex items-center justify-center gap-4 flex-wrap">
+            <span class="flex items-center gap-2"><i class="fas fa-map-marker-alt text-dzred"></i> الشلف، الجزائر</span>
+            <span class="hidden sm:inline">|</span>
+            <span class="hidden sm:flex items-center gap-2"><i class="fas fa-phone text-dzred"></i> 213-555-123-456+</span>
+            <span class="hidden sm:inline">|</span>
+            <span class="hidden sm:flex items-center gap-2"><i class="fas fa-plane text-dzred"></i> أجهزة مستوردة (Caba)</span>
+            <span class="hidden sm:inline">|</span>
+            <span class="hidden sm:flex items-center gap-2"><i class="fas fa-truck text-dzred"></i> توصيل لجميع الولايات - الدفع عند الاستلام</span>
+        </div>
+    </div>
+
+    <!-- Notification Bar -->
+    <div id="notification" class="fixed top-0 left-0 right-0 z-50 bg-accent text-white text-center py-2 px-4 hidden">
+        <span id="notification-text">تمت الإضافة إلى السلة بنجاح!</span>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 w-full bg-white/95 backdrop-blur-md shadow-sm z-40 transition-all duration-300" id="header">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <a href="#" class="flex items-center gap-3" onclick="showPage('home')">
+                    <div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center shadow-lg relative">
+                        <i class="fas fa-laptop text-caba text-xl"></i>
+                        <span class="absolute -top-1 -right-1 bg-caba text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">C</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-bold text-primary leading-tight">Caba Store</span>
+                        <span class="text-xs text-caba-dark font-semibold">أجهزة مستوردة - الشلف</span>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#" onclick="showPage('home')" class="text-gray-700 hover:text-caba-dark font-medium transition">الرئيسية</a>
+                    <a href="#" onclick="showPage('products')" class="text-gray-700 hover:text-caba-dark font-medium transition">الأجهزة المتوفرة</a>
+                    <a href="#" onclick="showPage('brands')" class="text-gray-700 hover:text-caba-dark font-medium transition">الماركات</a>
+                    <a href="#" onclick="showPage('offers')" class="text-gray-700 hover:text-caba-dark font-medium transition">عروض Caba</a>
+                    <a href="#" onclick="showPage('about')" class="text-gray-700 hover:text-caba-dark font-medium transition">من نحن</a>
+                </nav>
+
+                <div class="flex items-center gap-4">
+                    <div class="hidden md:flex items-center bg-gray-100 rounded-full px-4 py-2 w-72">
+                        <i class="fas fa-search text-gray-400 ml-2"></i>
+                        <input type="text" id="searchInput" placeholder="ابحث عن جهاز Caba..." class="bg-transparent border-none outline-none text-sm w-full text-right" onkeyup="searchProducts()">
+                    </div>
+                    <button onclick="toggleCart()" class="relative p-2 hover:bg-gray-100 rounded-full transition">
+                        <i class="fas fa-shopping-cart text-xl text-primary"></i>
+                        <span id="cartCount" class="absolute -top-1 -right-1 bg-accent text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 hover:bg-gray-100 rounded-full transition">
+                        <i class="fas fa-bars text-xl text-primary"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-4 space-y-3">
+                <a href="#" onclick="showPage('home'); toggleMobileMenu()" class="block py-2 text-gray-700 hover:text-caba-dark">الرئيسية</a>
+                <a href="#" onclick="showPage('products'); toggleMobileMenu()" class="block py-2 text-gray-700 hover:text-caba-dark">الأجهزة المتوفرة</a>
+                <a href="#" onclick="showPage('brands'); toggleMobileMenu()" class="block py-2 text-gray-700 hover:text-caba-dark">الماركات</a>
+                <a href="#" onclick="showPage('offers'); toggleMobileMenu()" class="block py-2 text-gray-700 hover:text-caba-dark">عروض Caba</a>
+                <a href="#" onclick="showPage('about'); toggleMobileMenu()" class="block py-2 text-gray-700 hover:text-caba-dark">من نحن</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Sidebar -->
+    <div id="cartOverlay" class="fixed inset-0 bg-black/50 z-50 hidden" onclick="toggleCart()"></div>
+    <div id="cartSidebar" class="fixed top-0 right-0 h-full w-full sm:w-96 bg-white z-50 cart-slide shadow-2xl">
+        <div class="flex flex-col h-full">
+            <div class="flex items-center justify-between p-6 border-b bg-primary text-white">
+                <h2 class="text-xl font-bold">سلة التسوق</h2>
+                <button onclick="toggleCart()" class="p-2 hover:bg-white/20 rounded-full transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <div class="text-center py-12">
+                    <i class="fas fa-shopping-cart text-6xl text-gray-200 mb-4"></i>
+                    <p class="text-gray-500">السلة فارغة</p>
+                </div>
+            </div>
+            <div class="border-t p-6 space-y-4">
+                <div class="flex justify-between text-lg font-bold">
+                    <span>الإجمالي:</span>
+                    <span id="cartTotal">0 د.ج</span>
+                </div>
+                <div class="text-sm text-gray-500 text-center">التوصيل مجاني للطلبات فوق 100,000 د.ج</div>
+                <button onclick="checkout()" class="w-full btn-primary text-white py-3 rounded-xl font-bold transition">
+                    <i class="fas fa-credit-card ml-2"></i> إتمام الشراء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <main class="pt-0">
+        <!-- Hero Section -->
+        <section id="hero" class="hero-pattern min-h-[500px] lg:min-h-[600px] flex items-center">
+            <div class="container mx-auto px-4">
+                <div class="max-w-2xl text-white">
+                    <div class="flex items-center gap-2 mb-4 flex-wrap">
+                        <span class="inline-block bg-caba text-white px-4 py-2 rounded-full text-sm font-semibold">✈️ أجهزة Caba مستوردة</span>
+                        <span class="inline-block bg-dzred text-white px-4 py-2 rounded-full text-sm font-semibold">🇩🇿 الشلف - الجزائر</span>
+                        <span class="inline-block bg-green-500 text-white px-4 py-2 rounded-full text-sm font-semibold">✅ الدفع عند الاستلام</span>
+                    </div>
+                    <h1 class="text-4xl lg:text-6xl font-bold mb-6 leading-tight">أجهزة Caba<br>المستوردة بأفضل الأسعار</h1>
+                    <p class="text-lg text-gray-200 mb-8">حواسيب محمولة مستوردة مباشرة من الخارج. أجهزة مستعملة استعمالاً خفيفاً أو شبه جديدة بمواصفات عالية وأسعار تنافسية. مقرنا الشلف، توصيل لجميع الولايات.</p>
+                    <div class="flex gap-4 flex-wrap">
+                        <button onclick="showPage('products')" class="btn-caba text-white px-8 py-3 rounded-xl font-bold transition">
+                            <i class="fas fa-laptop ml-2"></i> تصفح الأجهزة
+                        </button>
+                        <a href="https://www.facebook.com/caba.storee02" target="_blank" class="facebook-btn text-white px-8 py-3 rounded-xl font-bold transition flex items-center gap-2">
+                            <i class="fab fa-facebook-f"></i> صفحتنا على فيسبوك
+                        </a>
+                    </div>
+                    <div class="flex gap-8 mt-8 text-sm flex-wrap">
+                        <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-400"></i><span>حالة ممتازة</span></div>
+                        <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-400"></i><span>مواصفات أصلية</span></div>
+                        <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-400"></i><span>فحص شامل</span></div>
+                        <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-400"></i><span>ضمان يعمل</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Caba Section -->
+        <section id="about" class="py-16 bg-gradient-to-br from-caba/10 to-white">
+            <div class="container mx-auto px-4">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="text-caba-dark font-bold text-lg">✈️ ما هو Caba؟</span>
+                        <h2 class="text-3xl lg:text-4xl font-bold text-primary mt-4 mb-6">Caba Store - وجهتك للأجهزة المستوردة</h2>
+                        <div class="space-y-4 text-gray-600">
+                            <p class="leading-relaxed">نحن متجر <strong class="text-caba-dark">Caba Store</strong> مقرنا ولاية <strong>الشلف</strong>، متخصصون في استيراد الحواسيب المحمولة مباشرة من الخارج. كلمة "Caba" تعني الأجهزة المستوردة التي تكون في حالة ممتازة.</p>
+                            <div class="grid grid-cols-2 gap-4 mt-6">
+                                <div class="bg-white p-4 rounded-xl shadow-sm border border-caba/20">
+                                    <i class="fas fa-plane-arrival text-caba text-2xl mb-2"></i>
+                                    <h4 class="font-bold text-primary">استيراد مباشر</h4>
+                                    <p class="text-sm text-gray-500">أجهزة مستوردة من أوروبا وأمريكا</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl shadow-sm border border-caba/20">
+                                    <i class="fas fa-gem text-caba text-2xl mb-2"></i>
+                                    <h4 class="font-bold text-primary">حالة ممتازة</h4>
+                                    <p class="text-sm text-gray-500">مستعمل استعمالاً خفيفاً أو شبه جديد</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl shadow-sm border border-caba/20">
+                                    <i class="fas fa-search text-caba text-2xl mb-2"></i>
+                                    <h4 class="font-bold text-primary">فحص شامل</h4>
+                                    <p class="text-sm text-gray-500">كل جهاز يتم فحصه تقنياً قبل البيع</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl shadow-sm border border-caba/20">
+                                    <i class="fas fa-hand-holding-usd text-caba text-2xl mb-2"></i>
+                                    <h4 class="font-bold text-primary">أسعار تنافسية</h4>
+                                    <p class="text-sm text-gray-500">أفضل سعر في السوق الجزائري</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800" alt="Caba Store" class="rounded-2xl shadow-2xl">
+                        <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg border-2 border-caba">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-caba rounded-full flex items-center justify-center">
+                                    <i class="fas fa-award text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-primary">+500 جهاز</div>
+                                    <div class="text-sm text-gray-500">تم بيعها بنجاح</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brands Section -->
+        <section id="brands" class="py-12 bg-white border-b">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-primary mb-2">الماركات المتوفرة</h2>
+                    <p class="text-gray-600">أفضل الماركات العالمية بضمان يعمل</p>
+                </div>
+                <div class="grid grid-cols-3 md:grid-cols-6 gap-6 items-center justify-items-center" id="brandsGrid">
+                    <!-- Brands will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section id="categories" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-primary mb-4">تصنيفات الأجهزة</h2>
+                    <p class="text-gray-600">اختر الجهاز المناسب لاحتياجاتك</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4" id="categoriesGrid">
+                    <!-- Categories will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section id="featured" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center justify-between mb-12">
+                    <div>
+                        <h2 class="text-3xl font-bold text-primary mb-2">أحدث أجهزة Caba</h2>
+                        <p class="text-gray-600">أجهزة مستوردة حديثاً بأسعار مغرية</p>
+                    </div>
+                    <button onclick="showPage('products')" class="text-caba-dark font-semibold hover:underline">
+                        عرض الكل <i class="fas fa-arrow-left mr-2"></i>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="featuredProducts">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section id="services" class="py-16 bg-primary text-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-4">لماذا تختار Caba Store؟</h2>
+                    <p class="text-gray-300">نحن نقدم أفضل تجربة شراء للأجهزة المستوردة في الجزائر</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="text-center p-6 bg-white/10 rounded-2xl backdrop-blur">
+                        <div class="w-16 h-16 bg-caba rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-plane text-2xl text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">استيراد مباشر</h3>
+                        <p class="text-gray-300 text-sm">أجهزة Caba مستوردة مباشرة من أوروبا وأمريكا</p>
+                    </div>
+                    <div class="text-center p-6 bg-white/10 rounded-2xl backdrop-blur">
+                        <div class="w-16 h-16 bg-caba rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-microscope text-2xl text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">فحص شامل</h3>
+                        <p class="text-gray-300 text-sm">كل جهاز يتم فحصه تقنياً ووظيفياً قبل البيع</p>
+                    </div>
+                    <div class="text-center p-6 bg-white/10 rounded-2xl backdrop-blur">
+                        <div class="w-16 h-16 bg-caba rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-truck text-2xl text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">توصيل لجميع الولايات</h3>
+                        <p class="text-gray-300 text-sm">نصلك أينما كنت في الجزائر مع الدفع عند الاستلام</p>
+                    </div>
+                    <div class="text-center p-6 bg-white/10 rounded-2xl backdrop-blur">
+                        <div class="w-16 h-16 bg-caba rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-hand-holding-usd text-2xl text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">أسعار مغرية</h3>
+                        <p class="text-gray-300 text-sm">أفضل سعر في السوق الجزائري للأجهزة المستوردة</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Offers Banner -->
+        <section id="offers" class="py-16 bg-gradient-to-br from-gray-900 to-primary text-white">
+            <div class="container mx-auto px-4">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="text-caba font-bold text-lg">🔥 عرض Caba محدود</span>
+                        <h2 class="text-4xl lg:text-5xl font-bold mt-4 mb-6">خصم يصل إلى 20%<br>على أجهزة Caba المختارة</h2>
+                        <p class="text-gray-300 text-lg mb-8">استفد من عروض Caba الحصرية لفترة محدودة. أجهزة مستوردة بأسعار لا تُنافس!</p>
+                        <div class="flex gap-8 mb-8">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-caba" id="days">03</div>
+                                <div class="text-sm text-gray-400">يوم</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-caba" id="hours">14</div>
+                                <div class="text-sm text-gray-400">ساعة</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-caba" id="minutes">35</div>
+                                <div class="text-sm text-gray-400">دقيقة</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-caba" id="seconds">42</div>
+                                <div class="text-sm text-gray-400">ثانية</div>
+                            </div>
+                        </div>
+                        <button onclick="showPage('products')" class="btn-caba text-white px-8 py-3 rounded-xl font-bold transition">
+                            <i class="fas fa-fire ml-2"></i> اكتشف عروض Caba
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800" alt="Caba Offers" class="rounded-2xl shadow-2xl">
+                        <div class="absolute -top-4 -right-4 bg-caba text-white w-24 h-24 rounded-full flex items-center justify-center text-2xl font-bold shadow-lg animate-pulse">
+                            20%
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- All Products Page -->
+        <section id="productsPage" class="hidden py-8 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <!-- Sidebar Filters -->
+                    <aside class="lg:w-72 space-y-6">
+                        <div class="bg-white rounded-xl p-6 shadow-sm">
+                            <h3 class="font-bold text-lg mb-4 text-primary">الماركات</h3>
+                            <div class="space-y-2" id="filterBrands"></div>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-sm">
+                            <h3 class="font-bold text-lg mb-4 text-primary">الاستخدام</h3>
+                            <div class="space-y-2" id="filterCategories"></div>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-sm">
+                            <h3 class="font-bold text-lg mb-4 text-primary">نطاق السعر</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-600">0 د.ج</span>
+                                    <span class="text-sm text-gray-600" id="priceValue">500,000 د.ج</span>
+                                </div>
+                                <input type="range" min="0" max="500000" value="500000" step="1000" class="w-full accent-caba" id="priceRange" oninput="filterByPrice()">
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-sm">
+                            <h3 class="font-bold text-lg mb-4 text-primary">المواصفات</h3>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="text-sm text-gray-600 mb-2 block">الذاكرة العشوائية</label>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button onclick="filterByRam('8')" class="ram-filter px-3 py-1 bg-gray-100 rounded-lg text-sm hover:bg-caba hover:text-white transition">8 GB</button>
+                                        <button onclick="filterByRam('16')" class="ram-filter px-3 py-1 bg-gray-100 rounded-lg text-sm hover:bg-caba hover:text-white transition">16 GB</button>
+                                        <button onclick="filterByRam('32')" class="ram-filter px-3 py-1 bg-gray-100 rounded-lg text-sm hover:bg-caba hover:text-white transition">32 GB</button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="text-sm text-gray-600 mb-2 block">التخزين</label>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button onclick="filterByStorage('256')" class="storage-filter px-3 py-1 bg-gray-100 rounded-lg text-sm hover:bg-caba hover:text-white transition">256 GB</button>
+                                        <button onclick="filterByStorage('512')" class="storage-filter px-3 py-1 bg-gray-100 rounded-lg text-sm hover:bg-caba hover:text-white transition">512 GB</button>
+                                        <button onclick="filterByStorage('1000')" class="storage-filter px-3 py-1 bg-gray-100 rounded-lg text-sm hover:bg-caba hover:text-white transition">1 TB</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-sm">
+                            <h3 class="font-bold text-lg mb-4 text-primary">حالة الجهاز</h3>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="accent-caba" onchange="filterByCondition('excellent')">
+                                    <span class="text-gray-700">كالمستجد (Excellent)</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="accent-caba" onchange="filterByCondition('good')">
+                                    <span class="text-gray-700">حالة جيدة جداً (Very Good)</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="accent-caba" onchange="filterByCondition('fair')">
+                                    <span class="text-gray-700">حالة جيدة (Good)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-2xl font-bold text-primary">جميع أجهزة Caba</h2>
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm text-gray-600">ترتيب حسب:</span>
+                                <select id="sortSelect" onchange="sortProducts()" class="bg-white border rounded-lg px-3 py-2 text-sm">
+                                    <option value="newest">الأحدث وصولاً</option>
+                                    <option value="price-low">السعر: من الأقل</option>
+                                    <option value="price-high">السعر: من الأعلى</option>
+                                    <option value="popular">الأكثر شعبية</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="allProductsGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Detail Modal -->
+        <div id="productModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="p-6">
+                    <div class="flex justify-end mb-4">
+                        <button onclick="closeProductModal()" class="p-2 hover:bg-gray-100 rounded-full">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    <div id="productDetailContent" class="grid md:grid-cols-2 gap-8"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-caba rounded-xl flex items-center justify-center">
+                            <i class="fas fa-laptop text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xl font-bold">Caba Store</span>
+                            <span class="block text-xs text-caba">أجهزة مستوردة - الشلف</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">وجهتك الأولى لشراء الأجهزة المستوردة (Caba) في الجزائر. مقرنا الشلف، توصيل لجميع الولايات مع الدفع عند الاستلام.</p>
+                    <div class="flex gap-4 mt-4">
+                        <a href="https://www.facebook.com/caba.storee02" target="_blank" class="w-10 h-10 bg-facebook-btn rounded-full flex items-center justify-center hover:bg-blue-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-caba transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-green-500 transition">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" onclick="showPage('home')" class="hover:text-caba transition">الرئيسية</a></li>
+                        <li><a href="#" onclick="showPage('products')" class="hover:text-caba transition">الأجهزة المتوفرة</a></li>
+                        <li><a href="#" onclick="showPage('brands')" class="hover:text-caba transition">الماركات</a></li>
+                        <li><a href="#" onclick="showPage('offers')" class="hover:text-caba transition">عروض Caba</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">خدمة العملاء</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-caba transition">كيفية الطلب</a></li>
+                        <li><a href="#" class="hover:text-caba transition">الشحن والتوصيل</a></li>
+                        <li><a href="#" class="hover:text-caba transition">الدفع عند الاستلام</a></li>
+                        <li><a href="#" class="hover:text-caba transition">سياسة الإرجاع</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">تواصل معنا</h4>
+                    <div class="space-y-3 text-gray-400">
+                        <p class="flex items-center gap-2"><i class="fas fa-phone text-caba"></i> 213-555-123-456+</p>
+                        <p class="flex items-center gap-2"><i class="fas fa-envelope text-caba"></i> info@caba.store.dz</p>
+                        <p class="flex items-center gap-2"><i class="fas fa-map-marker-alt text-caba"></i> الشلف، الجزائر</p>
+                        <p class="flex items-center gap-2"><i class="fas fa-clock text-caba"></i> السبت - الخميس: 9ص - 6م</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 text-center text-gray-400 text-sm">
+                <p>© 2024 Caba Store. جميع الحقوق محفوظة. 🇩🇿 متجر جزائري - الشلف</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Products Data - Caba Laptops (Imported/Used-Excellent Condition)
+        const products = [
+            { id: 1, name: "HP EliteBook 840 G8", price: 95000, oldPrice: 120000, brand: "HP", category: "للأعمال", condition: "excellent", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500", rating: 4.8, reviews: 45, badge: "✈️ وصول جديد", ram: "16", storage: "512", processor: "Intel Core i7-1165G7", screen: "14" FHD IPS", description: "جهاز Caba مستورد من أوروبا. حالة ممتازة كالمستجد. معالج Intel Core i7 الجيل 11، شاشة FHD IPS بحجم 14 بوصة، وذاكرة 16 GB. مثالي للأعمال والبرمجة." },
+            { id: 2, name: "Dell Latitude 5520", price: 78000, oldPrice: 95000, brand: "Dell", category: "للأعمال", condition: "excellent", image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=500", rating: 4.6, reviews: 32, badge: "✈️ Caba", ram: "16", storage: "256", processor: "Intel Core i5-1145G7", screen: "15.6" FHD", description: "جهاز Caba مستورد. حالة ممتازة جداً. معالج Intel Core i5 الجيل 11، شاشة FHD 15.6 بوصة، مناسب للأعمال المكتبية والتطوير." },
+            { id: 3, name: "Lenovo ThinkPad T14s", price: 135000, oldPrice: 165000, brand: "Lenovo", category: "للمطورين", condition: "excellent", image: "https://images.unsplash.com/photo-1527434065213-849f5e9607ea?w=500", rating: 4.9, reviews: 28, badge: "✈️ وصول جديد", ram: "32", storage: "512", processor: "AMD Ryzen 7 Pro 5850U", screen: "14" FHD IPS", description: "جهاز Caba احترافي للمطورين. معالج AMD Ryzen 7 Pro، ذاكرة 32 GB، شاشة IPS عالية الجودة. حالة ممتازة كالمستجد." },
+            { id: 4, name: "ASUS ZenBook 14", price: 85000, oldPrice: 110000, brand: "ASUS", category: "للطلاب", condition: "very-good", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500", rating: 4.5, reviews: 56, badge: "✈️ Caba", ram: "8", storage: "512", processor: "Intel Core i5-1135G7", screen: "14" FHD IPS", description: "جهاز Caba أنيق وخفيف الوزن. معالج Intel Core i5، شاشة FHD IPS 14 بوصة، وزن 1.13 كغ. حالة جيدة جداً مع بعض الخدوش الطفيفة." },
+            { id: 5, name: "Acer Swift 3", price: 65000, oldPrice: 85000, brand: "Acer", category: "للطلاب", condition: "very-good", image: "https://images.unsplash.com/photo-1544731612-de7f96afe55f?w=500", rating: 4.4, reviews: 67, badge: "✈️ Caba", ram: "8", storage: "256", processor: "AMD Ryzen 5 4500U", screen: "14" FHD IPS", description: "جهاز Caba اقتصادي للطلاب. معالج AMD Ryzen 5، شاشة FHD IPS، وزن خفيف. حالة جيدة جداً، أداء ممتاز للدراسة." },
+            { id: 6, name: "MacBook Pro 13 M1", price: 295000, oldPrice: 380000, brand: "Apple", category: "للمحترفين", condition: "excellent", image: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=500", rating: 4.9, reviews: 22, badge: "✈️ وصول جديد", ram: "8", storage: "256", processor: "Apple M1", screen: "13.3" Retina", description: "جهاز Caba Apple مستورد. معالج M1 القوي، شاشة Retina 13.3 بوصة، بطارية تدوم 20 ساعة. حالة ممتازة كالمستجد." },
+            { id: 7, name: "HP Omen 15 Gaming", price: 185000, oldPrice: 240000, brand: "HP", category: "للألعاب", condition: "very-good", image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500", rating: 4.7, reviews: 38, badge: "✈️ Caba", ram: "16", storage: "512", processor: "AMD Ryzen 7 5800H", screen: "15.6" FHD 144Hz", description: "جهاز Caba للألعاب. معالج Ryzen 7، بطاقة RTX 3060، شاشة 144Hz. حالة جيدة جداً، أداء فائق للألعاب الثقيلة." },
+            { id: 8, name: "Dell Precision 3551", price: 155000, oldPrice: 195000, brand: "Dell", category: "للتصميم", condition: "excellent", image: "https://images.unsplash.com/photo-1593642632823-8f78536788c6?w=500", rating: 4.8, reviews: 19, badge: "✈️ وصول جديد", ram: "32", storage: "1000", processor: "Intel Core i7-10850H", screen: "15.6" FHD IPS", description: "جهاز Caba للمصممين والمهندسين. معالج i7، ذاكرة 32 GB، تخزين 1 TB SSD، بطاقة رسومية NVIDIA Quadro. حالة ممتازة." },
+            { id: 9, name: "Lenovo Legion 5", price: 175000, oldPrice: 220000, brand: "Lenovo", category: "للألعاب", condition: "very-good", image: "https://images.unsplash.com/photo-1587302912306-cf1ed9c33146?w=500", rating: 4.6, reviews: 44, badge: "✈️ Caba", ram: "16", storage: "512", processor: "AMD Ryzen 5 5600H", screen: "15.6" FHD 120Hz", description: "جهاز Caba للألعاب. معالج Ryzen 5، بطاقة RTX 3060، شاشة 120Hz. حالة جيدة جداً، أداء ممتاز للألعاب." },
+            { id: 10, name: "ASUS ROG Strix G15", price: 210000, oldPrice: 280000, brand: "ASUS", category: "للألعاب", condition: "excellent", image: "https://images.unsplash.com/photo-1630794180018-433d915c34ac?w=500", rating: 4.8, reviews: 31, badge: "✈️ وصول جديد", ram: "16", storage: "1000", processor: "AMD Ryzen 9 5900HX", screen: "15.6" FHD 300Hz", description: "جهاز Caba احترافي للألعاب. معالج Ryzen 9، بطاقة RTX 3070، شاشة 300Hz. حالة ممتازة كالمستجد." },
+            { id: 11, name: "MSI Prestige 14", price: 115000, oldPrice: 150000, brand: "MSI", category: "للمحترفين", condition: "very-good", image: "https://images.unsplash.com/photo-1544731612-de7f96afe55f?w=500", rating: 4.5, reviews: 26, badge: "✈️ Caba", ram: "16", storage: "512", processor: "Intel Core i7-1185G7", screen: "14" FHD IPS", description: "جهاز Caba للمحترفين. معالج i7، شاشة 14 بوصة FHD IPS، تصميم أنيق. حالة جيدة جداً مع أداء ممتاز." },
+            { id: 12, name: "HP ProBook 450 G8", price: 72000, oldPrice: 90000, brand: "HP", category: "للأعمال", condition: "good", image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500", rating: 4.3, reviews: 52, badge: "✈️ Caba", ram: "8", storage: "256", processor: "Intel Core i5-1135G7", screen: "15.6" FHD", description: "جهاز Caba اقتصادي للأعمال. معالج i5، شاشة FHD 15.6 بوصة. حالة جيدة مع بعض علامات الاستخدام البسيطة." },
+        ];
+
+        const brands = [
+            { name: "HP", icon: "fa-laptop", count: 15, color: "#0096D6" },
+            { name: "Dell", icon: "fa-desktop", count: 12, color: "#007DB8" },
+            { name: "Lenovo", icon: "fa-laptop-code", count: 18, color: "#E2231A" },
+            { name: "ASUS", icon: "fa-gamepad", count: 14, color: "#00539B" },
+            { name: "Acer", icon: "fa-tv", count: 10, color: "#83B81A" },
+            { name: "Apple", icon: "fa-apple", count: 8, color: "#555555" },
+        ];
+
+        const categories = [
+            { name: "للأعمال", icon: "fa-briefcase", count: 25, description: "حواسيب موثوقة للعمل" },
+            { name: "للطلاب", icon: "fa-graduation-cap", count: 30, description: "أداء جيد بسعر مناسب" },
+            { name: "للألعاب", icon: "fa-gamepad", count: 20, description: "أداء فائق للألعاب" },
+            { name: "للمحترفين", icon: "fa-palette", count: 15, description: "أداء استثنائي للتصميم" },
+            { name: "للمطورين", icon: "fa-code", count: 18, description: "معالجات قوية للبرمجة" },
+            { name: "للتصميم", icon: "fa-pen-nib", count: 12, description: "بطاقات رسومية قوية" },
+        ];
+
+        let cart = [];
+        let currentBrand = 'all';
+        let currentCategory = 'all';
+        let currentRam = null;
+        let currentStorage = null;
+        let currentCondition = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadBrands();
+            loadCategories();
+            loadFeaturedProducts();
+            loadAllProducts();
+            loadFilterBrands();
+            loadFilterCategories();
+            startCountdown();
+        });
+
+        function loadBrands() {
+            const grid = document.getElementById('brandsGrid');
+            grid.innerHTML = brands.map(brand => `
+                <div class="flex flex-col items-center gap-2 cursor-pointer p-4 rounded-xl hover:bg-gray-50 transition" onclick="filterByBrand('${brand.name}')">
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center" style="background-color: ${brand.color}20">
+                        <i class="fas ${brand.icon} text-2xl" style="color: ${brand.color}"></i>
+                    </div>
+                    <span class="font-bold text-primary">${brand.name}</span>
+                    <span class="text-xs text-gray-500">${brand.count} Caba</span>
+                </div>
+            `).join('');
+        }
+
+        function loadCategories() {
+            const grid = document.getElementById('categoriesGrid');
+            grid.innerHTML = categories.map(cat => `
+                <div class="category-card bg-white rounded-xl p-4 text-center cursor-pointer transition-all duration-300 shadow-sm hover:shadow-lg border-2 border-transparent hover:border-caba" onclick="filterByCategory('${cat.name}')">
+                    <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-caba/10 flex items-center justify-center">
+                        <i class="fas ${cat.icon} text-2xl text-caba-dark"></i>
+                    </div>
+                    <h3 class="font-bold text-primary mb-1">${cat.name}</h3>
+                    <p class="text-xs text-gray-500">${cat.description}</p>
+                    <span class="text-xs text-gray-400 mt-1 block">${cat.count} جهاز</span>
+                </div>
+            `).join('');
+        }
+
+        function loadFeaturedProducts() {
+            const grid = document.getElementById('featuredProducts');
+            const featured = products.slice(0, 8);
+            grid.innerHTML = featured.map(product => createProductCard(product)).join('');
+        }
+
+        function loadAllProducts(productsToShow = products) {
+            const grid = document.getElementById('allProductsGrid');
+            grid.innerHTML = productsToShow.map(product => createProductCard(product)).join('');
+        }
+
+        function createProductCard(product) {
+            const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0;
+            const conditionClass = product.condition === 'excellent' ? 'condition-badge' : (product.condition === 'very-good' ? 'condition-good' : 'bg-gray-500');
+            const conditionText = product.condition === 'excellent' ? 'كالمستجد' : (product.condition === 'very-good' ? 'حالة جيدة جداً' : 'حالة جيدة');
+            return `
+                <div class="laptop-card product-card bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="relative overflow-hidden">
+                        <img src="${product.image}" alt="${product.name}" class="product-img w-full h-56 object-cover transition-transform duration-500">
+                        <div class="absolute top-3 left-3 ${conditionClass} text-white text-xs font-bold px-3 py-1 rounded-full">${conditionText}</div>
+                        ${product.badge ? `<span class="absolute top-3 right-3 caba-badge text-white text-xs font-bold px-3 py-1 rounded-full">${product.badge}</span>` : ''}
+                        ${discount > 0 ? `<span class="absolute bottom-3 left-3 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">خصم ${discount}%</span>` : ''}
+                        <div class="product-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 flex items-center justify-center gap-3">
+                            <button onclick="openProductModal(${product.id})" class="bg-white text-primary w-10 h-10 rounded-full flex items-center justify-center hover:bg-caba hover:text-white transition">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button onclick="addToCart(${product.id})" class="bg-white text-primary w-10 h-10 rounded-full flex items-center justify-center hover:bg-caba hover:text-white transition">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-primary bg-primary/10 px-2 py-1 rounded">${product.brand}</span>
+                            <span class="text-xs text-gray-500">${product.category}</span>
+                        </div>
+                        <h3 class="font-bold text-primary mb-2 line-clamp-1">${product.name}</h3>
+                        <div class="flex items-center gap-1 mb-2">
+                            <div class="flex text-gold text-sm">
+                                ${Array(5).fill(0).map((_, i) => `<i class="fas fa-star ${i < Math.floor(product.rating) ? '' : 'text-gray-300'}"></i>`).join('')}
+                            </div>
+                            <span class="text-xs text-gray-500">(${product.reviews})</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1 mb-3">
+                            <span class="spec-badge text-xs px-2 py-1 rounded-full">${product.ram} GB RAM</span>
+                            <span class="spec-badge text-xs px-2 py-1 rounded-full">${product.storage} GB SSD</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-lg font-bold text-accent">${product.price.toLocaleString()} د.ج</span>
+                                ${product.oldPrice ? `<span class="text-sm text-gray-400 line-through mr-2">${product.oldPrice.toLocaleString()} د.ج</span>` : ''}
+                            </div>
+                            <button onclick="addToCart(${product.id})" class="bg-gray-100 hover:bg-caba hover:text-white text-primary w-10 h-10 rounded-full flex items-center justify-center transition">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function loadFilterBrands() {
+            const container = document.getElementById('filterBrands');
+            container.innerHTML = `
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="brand" value="all" checked onchange="filterByBrand('all')" class="accent-caba">
+                    <span class="text-gray-700">جميع الماركات</span>
+                </label>
+                ${brands.map(brand => `
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="brand" value="${brand.name}" onchange="filterByBrand('${brand.name}')" class="accent-caba">
+                        <span class="text-gray-700">${brand.name}</span>
+                    </label>
+                `).join('')}
+            `;
+        }
+
+        function loadFilterCategories() {
+            const container = document.getElementById('filterCategories');
+            container.innerHTML = `
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="category" value="all" checked onchange="filterByCategory('all')" class="accent-caba">
+                    <span class="text-gray-700">جميع الاستخدامات</span>
+                </label>
+                ${categories.map(cat => `
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="category" value="${cat.name}" onchange="filterByCategory('${cat.name}')" class="accent-caba">
+                        <span class="text-gray-700">${cat.name}</span>
+                    </label>
+                `).join('')}
+            `;
+        }
+
+        function filterByBrand(brand) {
+            currentBrand = brand;
+            applyFilters();
+            showPage('products');
+        }
+
+        function filterByCategory(category) {
+            currentCategory = category;
+            applyFilters();
+            showPage('products');
+        }
+
+        function filterByRam(ram) {
+            currentRam = currentRam === ram ? null : ram;
+            document.querySelectorAll('.ram-filter').forEach(btn => {
+                btn.classList.toggle('bg-caba', btn.textContent.includes(ram) && currentRam === ram);
+                btn.classList.toggle('text-white', btn.textContent.includes(ram) && currentRam === ram);
+            });
+            applyFilters();
+        }
+
+        function filterByStorage(storage) {
+            currentStorage = currentStorage === storage ? null : storage;
+            document.querySelectorAll('.storage-filter').forEach(btn => {
+                btn.classList.toggle('bg-caba', btn.textContent.includes(storage) && currentStorage === storage);
+                btn.classList.toggle('text-white', btn.textContent.includes(storage) && currentStorage === storage);
+            });
+            applyFilters();
+        }
+
+        function filterByCondition(condition) {
+            if (currentCondition.includes(condition)) {
+                currentCondition = currentCondition.filter(c => c !== condition);
+            } else {
+                currentCondition.push(condition);
+            }
+            applyFilters();
+        }
+
+        function applyFilters() {
+            let filtered = [...products];
+            if (currentBrand !== 'all') filtered = filtered.filter(p => p.brand === currentBrand);
+            if (currentCategory !== 'all') filtered = filtered.filter(p => p.category === currentCategory);
+            if (currentRam) filtered = filtered.filter(p => p.ram === currentRam);
+            if (currentStorage) filtered = filtered.filter(p => p.storage === currentStorage);
+            if (currentCondition.length > 0) filtered = filtered.filter(p => currentCondition.includes(p.condition));
+            loadAllProducts(filtered);
+        }
+
+        function filterByPrice() {
+            const maxPrice = document.getElementById('priceRange').value;
+            document.getElementById('priceValue').textContent = parseInt(maxPrice).toLocaleString() + ' د.ج';
+            let filtered = [...products];
+            if (currentBrand !== 'all') filtered = filtered.filter(p => p.brand === currentBrand);
+            if (currentCategory !== 'all') filtered = filtered.filter(p => p.category === currentCategory);
+            if (currentRam) filtered = filtered.filter(p => p.ram === currentRam);
+            if (currentStorage) filtered = filtered.filter(p => p.storage === currentStorage);
+            if (currentCondition.length > 0) filtered = filtered.filter(p => currentCondition.includes(p.condition));
+            filtered = filtered.filter(p => p.price <= maxPrice);
+            loadAllProducts(filtered);
+        }
+
+        function sortProducts() {
+            const sort = document.getElementById('sortSelect').value;
+            let sorted = [...products];
+            if (currentBrand !== 'all') sorted = sorted.filter(p => p.brand === currentBrand);
+            if (currentCategory !== 'all') sorted = sorted.filter(p => p.category === currentCategory);
+            if (currentRam) sorted = sorted.filter(p => p.ram === currentRam);
+            if (currentStorage) sorted = sorted.filter(p => p.storage === currentStorage);
+            if (currentCondition.length > 0) sorted = sorted.filter(p => currentCondition.includes(p.condition));
+            switch(sort) {
+                case 'price-low': sorted.sort((a, b) => a.price - b.price); break;
+                case 'price-high': sorted.sort((a, b) => b.price - a.price); break;
+                case 'popular': sorted.sort((a, b) => b.reviews - a.reviews); break;
+                case 'newest': sorted.sort((a, b) => b.id - a.id); break;
+            }
+            loadAllProducts(sorted);
+        }
+
+        function searchProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            if (query.length < 2) {
+                loadAllProducts();
+                return;
+            }
+            const filtered = products.filter(p => 
+                p.name.toLowerCase().includes(query) || 
+                p.brand.toLowerCase().includes(query) ||
+                p.category.toLowerCase().includes(query) ||
+                p.processor.toLowerCase().includes(query)
+            );
+            loadAllProducts(filtered);
+            showPage('products');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            updateCart();
+            showNotification('تمت الإضافة إلى السلة بنجاح!');
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartCount.textContent = totalItems;
+            cartTotal.textContent = totalPrice.toLocaleString() + ' د.ج';
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fas fa-shopping-cart text-6xl text-gray-200 mb-4"></i>
+                        <p class="text-gray-500">السلة فارغة</p>
+                    </div>
+                `;
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 bg-gray-50 rounded-xl p-4">
+                        <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover rounded-lg">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-sm mb-1">${item.name}</h4>
+                            <p class="text-accent font-bold">${item.price.toLocaleString()} د.ج</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 bg-gray-200 rounded flex items-center justify-center hover:bg-gray-300 transition">
+                                    <i class="fas fa-minus text-xs"></i>
+                                </button>
+                                <span class="text-sm font-bold">${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 bg-gray-200 rounded flex items-center justify-center hover:bg-gray-300 transition">
+                                    <i class="fas fa-plus text-xs"></i>
+                                </button>
+                                <button onclick="removeFromCart(${item.id})" class="mr-auto text-red-500 hover:text-red-700 transition">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            const overlay = document.getElementById('cartOverlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('hidden');
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const text = document.getElementById('notification-text');
+            text.textContent = message;
+            notification.classList.remove('hidden');
+            notification.classList.add('notification');
+            setTimeout(() => {
+                notification.classList.add('hidden');
+            }, 3000);
+        }
+
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            const modal = document.getElementById('productModal');
+            const content = document.getElementById('productDetailContent');
+            const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0;
+            const conditionClass = product.condition === 'excellent' ? 'condition-badge' : (product.condition === 'very-good' ? 'condition-good' : 'bg-gray-500');
+            const conditionText = product.condition === 'excellent' ? 'كالمستجد (Excellent)' : (product.condition === 'very-good' ? 'حالة جيدة جداً (Very Good)' : 'حالة جيدة (Good)');
+            content.innerHTML = `
+                <div class="relative">
+                    <img src="${product.image}" alt="${product.name}" class="w-full rounded-xl">
+                    <div class="absolute top-4 left-4 ${conditionClass} text-white font-bold px-4 py-2 rounded-full">${conditionText}</div>
+                    ${discount > 0 ? `<span class="absolute bottom-4 left-4 bg-accent text-white font-bold px-4 py-2 rounded-full">خصم ${discount}%</span>` : ''}
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-primary font-bold bg-primary/10 px-3 py-1 rounded-full">${product.brand}</span>
+                            <span class="text-gray-500 text-sm">${product.category}</span>
+                            <span class="caba-badge text-white text-xs px-2 py-1 rounded-full">✈️ Caba</span>
+                        </div>
+                        <h2 class="text-2xl font-bold text-primary mt-2">${product.name}</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="flex text-gold">
+                            ${Array(5).fill(0).map((_, i) => `<i class="fas fa-star ${i < Math.floor(product.rating) ? '' : 'text-gray-300'}"></i>`).join('')}
+                        </div>
+                        <span class="text-gray-500">${product.rating} (${product.reviews} تقييم)</span>
+                    </div>
+                    <div class="flex items-baseline gap-3">
+                        <span class="text-3xl font-bold text-accent">${product.price.toLocaleString()} د.ج</span>
+                        ${product.oldPrice ? `<span class="text-xl text-gray-400 line-through">${product.oldPrice.toLocaleString()} د.ج</span>` : ''}
+                    </div>
+                    <div class="bg-gray-50 rounded-xl p-4 space-y-2">
+                        <h4 class="font-bold text-primary mb-2">المواصفات التقنية</h4>
+                        <div class="grid grid-cols-2 gap-2 text-sm">
+                            <div class="flex items-center gap-2"><i class="fas fa-microchip text-caba"></i> <span>${product.processor}</span></div>
+                            <div class="flex items-center gap-2"><i class="fas fa-memory text-caba"></i> <span>${product.ram} GB RAM</span></div>
+                            <div class="flex items-center gap-2"><i class="fas fa-hdd text-caba"></i> <span>${product.storage} GB SSD</span></div>
+                            <div class="flex items-center gap-2"><i class="fas fa-desktop text-caba"></i> <span>${product.screen}</span></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed">${product.description}</p>
+                    <div class="bg-caba/10 rounded-xl p-4 border border-caba/20">
+                        <h4 class="font-bold text-caba-dark mb-2"><i class="fas fa-info-circle"></i> معلومات Caba</h4>
+                        <ul class="text-sm text-gray-600 space-y-1">
+                            <li>✈️ جهاز مستورد مباشرة من الخارج</li>
+                            <li>✅ تم فحصه تقنياً ووظيفياً قبل البيع</li>
+                            <li>🔧 ضمان يعمل (Working Warranty)</li>
+                            <li>📦 يتم شحنه خلال 24-48 ساعة</li>
+                        </ul>
+                    </div>
+                    <div class="flex gap-4 pt-4">
+                        <button onclick="addToCart(${product.id}); closeProductModal();" class="flex-1 btn-primary text-white py-3 rounded-xl font-bold transition">
+                            <i class="fas fa-shopping-cart ml-2"></i> أضف إلى السلة
+                        </button>
+                        <a href="https://www.facebook.com/caba.storee02" target="_blank" class="facebook-btn text-white px-4 py-3 rounded-xl font-bold transition flex items-center gap-2">
+                            <i class="fab fa-facebook-f"></i> استفسر
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t">
+                        <div class="text-center">
+                            <i class="fas fa-truck text-caba text-xl mb-2"></i>
+                            <p class="text-xs text-gray-600">توصيل سريع</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-shield-alt text-caba text-xl mb-2"></i>
+                            <p class="text-xs text-gray-600">ضمان يعمل</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-hand-holding-usd text-caba text-xl mb-2"></i>
+                            <p class="text-xs text-gray-600">دفع عند الاستلام</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function showPage(page) {
+            document.getElementById('hero').classList.add('hidden');
+            document.getElementById('about').classList.add('hidden');
+            document.getElementById('brands').classList.add('hidden');
+            document.getElementById('categories').classList.add('hidden');
+            document.getElementById('featured').classList.add('hidden');
+            document.getElementById('services').classList.add('hidden');
+            document.getElementById('offers').classList.add('hidden');
+            document.getElementById('productsPage').classList.add('hidden');
+            switch(page) {
+                case 'home':
+                    document.getElementById('hero').classList.remove('hidden');
+                    document.getElementById('about').classList.remove('hidden');
+                    document.getElementById('brands').classList.remove('hidden');
+                    document.getElementById('categories').classList.remove('hidden');
+                    document.getElementById('featured').classList.remove('hidden');
+                    document.getElementById('services').classList.remove('hidden');
+                    document.getElementById('offers').classList.remove('hidden');
+                    window.scrollTo(0, 0);
+                    break;
+                case 'products':
+                    document.getElementById('productsPage').classList.remove('hidden');
+                    window.scrollTo(0, 0);
+                    break;
+                case 'brands':
+                    document.getElementById('brands').classList.remove('hidden');
+                    document.getElementById('featured').classList.remove('hidden');
+                    window.scrollTo(0, document.getElementById('brands').offsetTop - 100);
+                    break;
+                case 'categories':
+                    document.getElementById('categories').classList.remove('hidden');
+                    document.getElementById('featured').classList.remove('hidden');
+                    window.scrollTo(0, document.getElementById('categories').offsetTop - 100);
+                    break;
+                case 'offers':
+                    document.getElementById('offers').classList.remove('hidden');
+                    window.scrollTo(0, document.getElementById('offers').offsetTop - 100);
+                    break;
+                case 'about':
+                    document.getElementById('about').classList.remove('hidden');
+                    document.getElementById('services').classList.remove('hidden');
+                    window.scrollTo(0, document.getElementById('about').offsetTop - 100);
+                    break;
+                case 'services':
+                    document.getElementById('services').classList.remove('hidden');
+                    window.scrollTo(0, document.getElementById('services').offsetTop - 100);
+                    break;
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showNotification('السلة فارغة!');
+                return;
+            }
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            alert('شكراً لطلبك من Caba Store! ✈️🇩🇿\n\nإجمالي الطلب: ' + total.toLocaleString() + ' د.ج\n\nسيتم التواصل معك خلال 24 ساعة لتأكيد الطلب.\n\nالتوصيل مجاني للطلبات فوق 100,000 د.ج\nالدفع عند الاستلام متاح لجميع الولايات.');
+            cart = [];
+            updateCart();
+            toggleCart();
+        }
+
+        function startCountdown() {
+            let days = 3, hours = 14, minutes = 35, seconds = 42;
+            setInterval(() => {
+                seconds--;
+                if (seconds < 0) { seconds = 59; minutes--; }
+                if (minutes < 0) { minutes = 59; hours--; }
+                if (hours < 0) { hours = 23; days--; }
+                if (days < 0) { days = 3; hours = 14; minutes = 35; seconds = 42; }
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            }, 1000);
+        }
+
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProductModal();
+            }
+        });
+    </script>
+</body>
+</html>
